@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Xbox Video Game</title>
+<style>
+*{box-sizing:border-box;touch-action:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:Arial,sans-serif}
+video{position:absolute;width:100%;height:100%;object-fit:cover;background:#000}
+.hud{position:absolute;inset:0;pointer-events:none}
+.pad,.cluster,.sticks{position:absolute;bottom:4%;display:flex;align-items:center;gap:9px;pointer-events:auto}
+.pad{left:3%;width:27%;height:38%;max-width:260px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:6px}
+.cluster{right:3%;width:24%;height:42%;max-width:230px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:6px}
+.key{border:2px solid #ffffffaa;background:#15191dcc;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(13px,2.4vw,24px);box-shadow:0 3px 10px #0008;user-select:none; -webkit-user-select:none}
+.key:active,.key.down{background:#19a34a;border-color:#b8ffce;transform:scale(.94)}
+.blank{visibility:hidden}
+.sticks{left:34%;right:34%;height:24%;bottom:3%;justify-content:space-between}
+.stick{width:min(17vw,120px);aspect-ratio:1;border-radius:50%;border:2px solid #ffffff88;background:#10101099;position:relative}
+.stick:after{content:"";position:absolute;width:42%;height:42%;left:29%;top:29%;border-radius:50%;background:#d8d8d8dd;border:2px solid #333}
+.shoulders{position:absolute;top:2%;left:3%;right:3%;display:flex;justify-content:space-between;pointer-events:auto}
+.side{display:flex;gap:7px}
+.small{padding:9px 16px;border-radius:10px;font-size:clamp(11px,1.6vw,16px)}
+.center{position:absolute;top:3%;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+.center .key{border-radius:12px;padding:8px 16px;font-size:14px}
+@media (orientation:portrait){.pad{width:30%;height:27%;bottom:3%}.cluster{width:30%;height:30%;bottom:3%}.sticks{left:35%;right:35%;height:18%;bottom:2%}.stick{width:18vw}.shoulders{top:1%}}
+</style></head><body>
+<video id="v" autoplay loop playsinline controlslist="nodownload"><source src="gameplay.mp4" type="video/mp4"></video>
+<div class="hud">
+ <div class="shoulders">
+  <div class="side"><div class="key small" data-key="LB">LB</div><div class="key small" data-key="LT">LT</div></div>
+  <div class="side"><div class="key small" data-key="RT">RT</div><div class="key small" data-key="RB">RB</div></div>
+ </div>
+ <div class="center"><div class="key" data-key="VIEW">VIEW</div><div class="key" data-key="MENU">MENU</div></div>
+ <div class="pad">
+  <div class="blank"></div><div class="key" data-key="↑">▲</div><div class="blank"></div>
+  <div class="key" data-key="←">◀</div><div class="key" data-key="●">●</div><div class="key" data-key="→">▶</div>
+  <div class="blank"></div><div class="key" data-key="↓">▼</div><div class="blank"></div>
+ </div>
+ <div class="sticks"><div class="stick" aria-label="Left stick"></div><div class="stick" aria-label="Right stick"></div></div>
+ <div class="cluster">
+  <div class="blank"></div><div class="key" data-key="Y" style="background:#b78b00cc">Y</div><div class="blank"></div>
+  <div class="key" data-key="X" style="background:#1768bccc">X</div><div class="blank"></div><div class="key" data-key="B" style="background:#bd2929cc">B</div>
+  <div class="blank"></div><div class="key" data-key="A" style="background:#188b42cc">A</div><div class="blank"></div>
+ </div>
+</div>
+<script>
+document.querySelectorAll('.key').forEach(k=>{
+ const down=e=>{e.preventDefault();k.classList.add('down');};
+ const up=e=>{e.preventDefault();k.classList.remove('down');};
+ k.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(t=>k.addEventListener(t,up));
+});
+document.querySelectorAll('.stick').forEach(s=>{
+ let active=false;
+ s.addEventListener('pointerdown',e=>{active=true;s.setPointerCapture(e.pointerId);s.style.borderColor='#28d45d';});
+ const end=()=>{active=false;s.style.borderColor='#ffffff88';};
+ s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+});
+const v=document.getElementById('v'); v.play().catch(()=>{});
+</script></body></html>
